@@ -51,6 +51,7 @@ Run `:build-picker` or press the binding.
 - Press `Enter` to run the selected command.
 - Press `Esc` or `Ctrl-c` to close the picker.
 - Press `Ctrl-b` to run the selected command in the background.
+- Press `Ctrl-t` to open the background process list.
 
 Foreground commands run asynchronously. When one finishes, Helix shows a popup
 with combined stdout and stderr, followed by an `[exit N]` line. The popup is
@@ -65,7 +66,8 @@ accepts commands that are not in the picker.
 Some commands are marked as background commands and start in the background
 when selected. This applies to `package.json` scripts named `dev`, `start`,
 `serve`, `watch`, or `preview`, and to Make targets or just recipes with those
-names. `Ctrl-b` starts any selected command in the background.
+names. `Ctrl-b` starts any selected command in the background. `Ctrl-t` from
+the command picker opens the background process list.
 
 A background command opens a live output view:
 

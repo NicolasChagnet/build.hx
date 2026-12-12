@@ -161,7 +161,7 @@
 (define (build-footer mode)
   (if (equal? mode 'processes)
       "Enter output | Ctrl-k stop | Ctrl-d dismiss | Esc close"
-      "Enter run | Ctrl-b background | Esc close | type to filter"))
+      "Enter run | Ctrl-b background | Ctrl-t tasks | Esc close | type to filter"))
 
 ;; The popup size is fixed when it opens, so filtering never leaves a stale
 ;; border behind when the list shrinks.
@@ -342,6 +342,9 @@
                      (build-start-background-selected! state)
                      event-result/close)
                    event-result/ignore)]
+              [(and (equal? mode 'commands) (equal? char #\t))
+               (enqueue-thread-local-callback (lambda () (build-processes)))
+               event-result/consume]
               [(equal? char #\c) event-result/close]
               [else event-result/ignore])]
            [(or (not modifier)
