@@ -21,6 +21,7 @@
          BuildProcess-lines
          start-background-process!
          stop-background-process!
+         stop-all-processes!
          force-kill-process!
          drain-process!
          process-running?
@@ -152,6 +153,9 @@
       (spawn-process
         (command "/bin/sh" (list (BuildProcess-kill-path process)))))
     (drain-process! process)))
+
+(define (stop-all-processes!)
+  (for-each stop-background-process! (all-processes)))
 
 (define (force-kill-process! process)
   (let ([child (unbox (BuildProcess-child process))])

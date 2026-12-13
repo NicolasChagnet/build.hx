@@ -12,6 +12,7 @@
 (require "discovery.scm")
 (require "background.scm")
 (require "helix/components.scm")
+(require "helix/editor.scm")
 (require "helix/misc.scm")
 (require "helix/static.scm")
 (require (prefix-in helix. "helix/commands.scm"))
@@ -477,6 +478,27 @@
       [(and (char? char) (equal? char #\c) (equal? modifier key-modifier-ctrl))
        (build-close-output! state)]
       [else event-result/ignore])))
+
+;; ---------------------------------------------------------------------------
+;; Quit handling
+
+(define *quit-commands*
+  '("exit" "exit!" "quit" "quit!" "write-quit" "write-quit!"
+    "write-quit-all" "write-quit-all!" "quit-all" "quit-all!"
+    "cquit" "cquit!"))
+
+(define (build-editor-has-view?)
+  (not (null? (filter (lambda (doc) (editor-doc-in-view? doc))
+                      (editor-all-documents)))))
+
+;; Helix has no quit event. `post-command` runs after `:q` and friends, and no
+;; view left means the last one closed and the editor is exiting.
+(register-hook
+  'post-command
+  (lambda (command)
+    (when (and (member command *quit-commands*)
+               (not (build-editor-has-view?)))
+      (stop-all-processes!))))
 
 ;; ---------------------------------------------------------------------------
 ;; Entry points

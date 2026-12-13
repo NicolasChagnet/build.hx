@@ -87,7 +87,8 @@ process is running, stopped, or killed.
 
 Stopping a process sends `TERM` to the process tree, waits one second, then
 sends `KILL` to any process that remains. This uses `pgrep` to find child
-processes.
+processes. Quitting Helix stops every running background process the same way.
+Closing one of several views leaves the processes running.
 
 The process list refreshes when it opens. A running process that exits while
 the list is open keeps its old status until the list is reopened.
